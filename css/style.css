@@ -325,3 +325,71 @@ nav ul li a:hover {
     margin-top: 18px;
     padding-left: 16px;
 }
+
+#differentials {
+    background-color: var(--cor-cinza-claro);
+    padding: 60px 0;
+}
+
+#differentials h2 {
+    font-family: var(--fonte-titulos);
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--cor-header);
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+/* Linha azul abaixo do título */
+#differentials h2::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 4px;
+    background-color: #00B8F0;
+    margin: 10px auto 0;
+}
+
+.differentials-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    
+    width: min(1140px, 90%);
+    margin: 0 auto;
+}
+
+.items-cards {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 8px 24px;
+}
+
+/* Linha divisória vertical entre itens */
+.items-cards:not(:last-child) {
+    border-right: 1px solid #d1d5db;
+}
+
+.items-cards i {
+    font-size: 36px;
+    color: #068eb7;
+    margin-bottom: 14px;
+}
+
+.items-cards h3 {
+    font-family: var(--fonte-titulos);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #0b1f3a;
+    margin-bottom: 8px;
+}
+
+.items-cards p {
+    font-family: var(--fonte-textos);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #4b5563;
+}
