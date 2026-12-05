@@ -393,3 +393,65 @@ nav ul li a:hover {
     line-height: 1.5;
     color: #4b5563;
 }
+
+#contact {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    
+    position: relative;
+    overflow: hidden;
+    width: min(1140px, 90%);
+    margin: 60px auto;
+    padding: 44px 56px;
+    background: linear-gradient(125deg, transparent 58%, rgba(30, 167, 253, 0.22) 58.2%, rgba(3, 27, 56, 0.35) 100%), linear-gradient(105deg, var(--cor-header) 0%, #074484 52%, #0e70cc 100%);
+    border-radius: 15px;
+}
+
+.cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    max-width: 600px;
+    position: relative;
+    z-index: 2;
+}
+
+.cta h2 {
+    font-family: var(--fonte-titulos);
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--cor-branco);
+    text-align: left;
+}
+
+.cta p {
+    font-family: var(--fonte-textos);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--cor-cinza-claro);
+    text-align: left;
+    margin-bottom: 6px;
+}
+
+.cta .btn-orcamento {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--cor-verde);
+    padding: 12px 24px;
+    border-radius: 10px;
+}
+
+.cta-image {
+    position: absolute;
+    right: -15px;
+    bottom: -95px;
+    width: 520px;
+    max-width: none;
+    height: auto;
+    transform: rotate(28deg);
+    z-index: 1;
+    pointer-events: none;
+}
