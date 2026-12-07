@@ -455,3 +455,83 @@ nav ul li a:hover {
     z-index: 1;
     pointer-events: none;
 }
+
+footer {
+    background-color: var(--cor-header);
+    color: var(--cor-branco);
+    padding: 50px 0 24px;
+    font-family: var(--fonte-textos);
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1.2fr 1.2fr;
+    gap: 40px;
+    width: min(1140px, 90%);
+    margin: 0 auto;
+    padding-bottom: 35px;
+}
+
+footer .logo {
+    width: 190px;
+    mix-blend-mode: lighten;
+    margin-bottom: 14px;
+}
+
+.footer-brand p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--cor-cinza-claro);
+    max-width: 240px;
+}
+
+.footer-col h3 {
+    font-family: var(--fonte-titulos);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-col li, .footer-col a {
+    font-size: 14px;
+    color: var(--cor-cinza-claro);
+    text-decoration: none;
+    line-height: 1.4;
+}
+
+.footer-col a:hover {
+    color: #3bacd5;
+}
+
+.footer-contact a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-contact .fa-whatsapp {
+    font-size: 20px;
+    color: var(--cor-verde);
+}
+
+.footer-contact .icon-mail {
+    font-size: 18px;
+    color: var(--cor-cinza-claro);
+}
+
+.footer-copy {
+    width: min(1140px, 90%);
+    margin: 0 auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.693);
+    text-align: center;
+    font-size: 13px;
+    color: var(--cor-cinza-claro);
+}
