@@ -12,15 +12,14 @@
     --cor-branco: #ffffff;
     --cor-cinza-claro: #e9eef3;
     --cor-verde: #0bc71a;
-    --cor-subtilulo: #2576ac;
+    --cor-subtitulo: #2576ac;
 
     --fonte-titulos: "Poppins", sans-serif;
     --fonte-textos: "Roboto", sans-serif;
-} 
+}
 
 body {
-    width: 100%;
-    height: 100vh;
+    min-height: 100vh;
 }
 
 /* Diminuiu o tamanho das imagens */
@@ -42,6 +41,8 @@ header {
 
 header .logo {
     width: 200px;
+    aspect-ratio: 3 / 1;
+    object-fit: contain;
     mix-blend-mode: lighten;
 }
 
@@ -57,14 +58,32 @@ nav ul {
     align-items: center;
 }
 
+header nav ul {
+    flex-wrap: wrap;
+    row-gap: 8px;
+}
+
 nav ul li a {
     color: var(--cor-branco);
     text-decoration: none;
     transition: color 0.3s ease;
 }
 
+header nav ul li a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 10px;
+}
+
 nav ul li a:hover {
     color: #3bacd5;
+}
+
+header nav ul li a:focus-visible {
+    outline: 2px solid #1ae7fd;
+    outline-offset: 3px;
+    border-radius: 4px;
 }
 
 .btn-orcamento {
@@ -80,6 +99,19 @@ nav ul li a:hover {
     background: var(--cor-verde);
     padding: 10px;
     border-radius: 8px;
+}
+
+.btn-orcamento:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.demo-notice {
+    display: block;
+    margin-top: 6px;
+    color: var(--cor-cinza-claro);
+    font-family: var(--fonte-textos);
+    font-size: 12px;
 }
 
 #hero {
@@ -175,7 +207,7 @@ nav ul li a:hover {
 }
 
 #services .sub-title {
-    color: var(--cor-subtilulo);
+    color: var(--cor-subtitulo);
     font-family: var(--fonte-titulos);
     font-size: 18px;
     font-weight: 700;
@@ -266,6 +298,8 @@ nav ul li a:hover {
     max-height: 190px;
     max-width: 100%;
     width: 100%;
+    aspect-ratio: 6 / 1;
+    object-fit: contain;
 }
 
 #about {
@@ -282,6 +316,7 @@ nav ul li a:hover {
 .about-image {
     display: block;
     width: 48%;
+    aspect-ratio: 4 / 3;
     border-radius: 14px;
     box-shadow: 0 10px 28px rgba(3, 27, 56, 0.12);
     object-fit: cover;
@@ -296,7 +331,7 @@ nav ul li a:hover {
 }
 
 #about .sub-title {
-    color: var(--cor-subtilulo);
+    color: var(--cor-subtitulo);
     font-family: var(--fonte-titulos);
     font-size: 18px;
     font-weight: 700;
@@ -353,7 +388,7 @@ nav ul li a:hover {
 .differentials-cards {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    
+
     width: min(1140px, 90%);
     margin: 0 auto;
 }
@@ -398,7 +433,7 @@ nav ul li a:hover {
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    
+
     position: relative;
     overflow: hidden;
     width: min(1140px, 90%);
@@ -449,8 +484,10 @@ nav ul li a:hover {
     right: -15px;
     bottom: -95px;
     width: 520px;
+    aspect-ratio: 3 / 4;
     max-width: none;
     height: auto;
+    object-fit: contain;
     transform: rotate(28deg);
     z-index: 1;
     pointer-events: none;
@@ -510,15 +547,17 @@ footer .logo {
     color: #3bacd5;
 }
 
-.footer-contact a {
+.footer-contact li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.footer-contact li:last-child a {
     display: flex;
     align-items: center;
     gap: 10px;
-}
-
-.footer-contact .fa-whatsapp {
-    font-size: 20px;
-    color: var(--cor-verde);
 }
 
 .footer-contact .icon-mail {
@@ -611,6 +650,34 @@ footer .logo {
     }
 }
 
+@media (min-width: 601px) and (max-width: 900px) {
+    #hero {
+        min-height: 390px;
+        padding: 48px 5%;
+    }
+
+    #hero::after {
+        width: 48%;
+    }
+
+    .hero-content {
+        max-width: 46%;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(32px, 4.2vw, 40px);
+    }
+
+    .destaque {
+        max-width: 100%;
+        font-size: 15px;
+    }
+
+    .hero-image {
+        width: 48%;
+    }
+}
+
 /* =========================
    RESPONSIVIDADE (MOBILE)
    ========================= */
@@ -630,7 +697,7 @@ footer .logo {
     }
 
     nav ul {
-        gap: 14px 20px;
+        gap: 4px 8px;
         font-size: 15px;
     }
 
@@ -653,8 +720,10 @@ footer .logo {
         position: static;
         width: 100%;
         height: auto;
+        aspect-ratio: 4 / 3;
         clip-path: none;
         border-radius: 12px;
+        object-fit: cover;
     }
 
     /* Serviços e Diferenciais: 1 coluna */
@@ -680,6 +749,11 @@ footer .logo {
 
     .cta-image {
         display: none;
+    }
+
+    #contact {
+        margin: 40px auto;
+        padding: 28px 20px;
     }
 
     /* Rodapé: 1 coluna */
