@@ -59,7 +59,7 @@ nav ul {
 }
 
 header nav ul {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     row-gap: 8px;
 }
 
@@ -194,7 +194,6 @@ header nav ul li a:focus-visible {
 
 #services {
     display: grid;
-
     background-color: var(--cor-cinza-claro);
 }
 
@@ -282,16 +281,104 @@ header nav ul li a:focus-visible {
 
 .brand {
     width: 100%;
-    background-color: var(--cor-header);
+    background: linear-gradient(135deg, var(--cor-header), var(--cor-hero));
 }
 
-.logo-marcas {
-    display: block;
-    max-height: 190px;
-    max-width: 100%;
+.brand-inner {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    align-items: center;
+    width: min(1140px, 90%);
+    min-height: 104px;
+    margin: 0 auto;
+}
+
+.brand-inner > :not(:last-child) {
+    position: relative;
+}
+
+.brand-inner > :not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 1px;
+    height: 82px;
+    background-color: rgba(255, 255, 255, 0.22);
+    transform: translateY(-50%);
+}
+
+.brand-intro {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-right: 28px;
+}
+
+.brand-intro h2 {
+    font-family: var(--fonte-titulos);
+    font-size: 18px;
+    line-height: 1;
+    color: var(--cor-branco);
+}
+
+.brand-intro p {
+    margin-top: 5px;
+    font-family: var(--fonte-textos);
+    font-size: 11px;
+    line-height: 1.25;
+    color: #c9dced;
+}
+
+.brand-logos {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    gap: 18px;
+    padding: 12px 0 12px 30px;
+}
+
+.brand-logos img {
+    background-color: var(--cor-branco);
+    border-radius: 8px;
+    padding: 6px;
+    justify-self: center;
     width: 100%;
-    aspect-ratio: 6 / 1;
+    max-width: 96px;
+    height: 54px;
     object-fit: contain;
+}
+
+.brand-other {
+    justify-self: center;
+    font-family: var(--fonte-textos);
+    font-size: 9px;
+    line-height: 1.05;
+    color: var(--cor-branco);
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 999px;
+    padding: 7px 9px;
+    white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+    .brand-inner {
+        grid-template-columns: 1fr;
+        padding: 18px 0;
+    }
+
+    .brand-intro {
+        align-items: center;
+        padding: 0 0 14px;
+        text-align: center;
+    }
+
+    .brand-logos {
+        grid-template-columns: repeat(3, 1fr);
+        padding: 16px 0 0;
+    }
 }
 
 #about {
@@ -525,7 +612,9 @@ footer .logo {
     list-style: none;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 8px;
+    text-align: left;
 }
 
 .footer-col li, .footer-col a {
@@ -571,27 +660,37 @@ footer .logo {
    RESPONSIVIDADE (TABLET)
    ========================= */
 @media (max-width: 900px) {
-    /* Header: logo + botão em cima, menu na linha de baixo */
+    /* Header: logo e navegação lado a lado; botão removido */
     header {
         height: auto;
         padding: 16px 5%;
-        flex-wrap: wrap;
-        row-gap: 14px;
+        flex-wrap: nowrap;
+        gap: 12px;
+    }
+
+    .btn-header {
+        display: none;
     }
 
     header .logo {
-        width: 170px;
+        width: 150px;
+        flex: 0 0 auto;
     }
 
     header nav {
-        order: 3;
-        width: 100%;
+        flex: 1 1 auto;
+        min-width: 0;
     }
 
     nav ul {
         justify-content: center;
-        gap: 24px;
-        flex-wrap: wrap;
+        gap: 8px;
+        flex-wrap: nowrap;
+    }
+
+    header nav ul li a {
+        padding: 8px 4px;
+        white-space: nowrap;
     }
 
     /* Serviços: 3 -> 2 colunas */
@@ -670,27 +769,78 @@ footer .logo {
     }
 }
 
-/* =========================
-   RESPONSIVIDADE (MOBILE)
-   ========================= */
-@media (max-width: 600px) {
+@media (min-width: 901px) and (max-width: 1100px) {
     header {
-        justify-content: center;
-        text-align: center;
+        padding: 0 3%;
+        gap: 10px;
     }
 
     header .logo {
         width: 160px;
     }
 
-    .btn-orcamento {
-        font-size: 16px;
-        padding: 10px 16px;
+    header nav {
+        min-width: 0;
+    }
+
+    header nav ul {
+        gap: 2px;
+        font-size: 14px;
+    }
+
+    header nav ul li a {
+        padding: 8px 5px;
+        white-space: nowrap;
+    }
+
+    .btn-header .btn-orcamento {
+        font-size: 14px;
+        padding: 8px;
+        white-space: nowrap;
+    }
+
+    #hero {
+        padding-left: 8%;
+        padding-right: 8%;
+    }
+
+    .hero-content {
+        max-width: 34%;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(32px, 3.8vw, 40px);
+    }
+
+    .destaque {
+        max-width: 100%;
+        font-size: 15px;
+    }
+}
+
+/* =========================
+   RESPONSIVIDADE (MOBILE)
+   ========================= */
+@media (max-width: 600px) {
+    header {
+        justify-content: space-between;
+        padding: 12px 3%;
+        gap: 6px;
+        text-align: left;
+    }
+
+    header .logo {
+        width: clamp(82px, 25vw, 120px);
     }
 
     nav ul {
-        gap: 4px 8px;
-        font-size: 15px;
+        gap: 0;
+        font-size: clamp(10px, 2.8vw, 12px);
+    }
+
+    header nav ul li a {
+        min-height: 44px;
+        padding: 6px 3px;
     }
 
     /* Hero: empilha conteúdo e imagem */
