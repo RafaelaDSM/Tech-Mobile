@@ -26,31 +26,29 @@
         </nav>
 
         <div class="btn-header">
-            <a href="https://wa.me/55DDDNUMERO?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="btn-orcamento">
-                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                Solicitar Orçamento
-            </a>
+            <button type="button" class="btn-orcamento" disabled>
+                Solicitar Orçamento (demonstrativo)
+            </button>
         </div>
     </header> <!-- FIM DO HEADER -->
     <main>
         <section id="hero">
             <div class="hero-content">
-                <p>Assistência Técnica Multimarcas</p>
+                <p class="etiqueta">ASSISTÊNCIA TÉCNICA MULTIMARCAS</p>
                 <h1><span class="destaque-hero">Seu celular em</span> boas mãos.</h1>
-                <p>Soluções especializadas em assistência técnica para celulares e tablets. Cuidado, qualidade e confiança para manter você sempre conectado.</p>
+                <p class="destaque">Soluções especializadas em assistência técnica para celulares e tablets. Cuidado, qualidade e confiança para manter você sempre conectado.</p>
 
                 <div class="btn-hero">
-                    <a href="https://wa.me/55DDDNUMERO?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="btn-orcamento">
-                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                        Solicitar Orçamento
-                    </a>
+                    <button type="button" class="btn-orcamento" disabled>
+                        Solicitar Orçamento (demonstrativo)
+                    </button>
                 </div>
             </div>
-        
+
             <img src="./assets/imagens/imagem-hero.png" width="400" height="300" alt="Imagem de um celular sendo consertado" class="hero-image">
         </section> <!-- FIM DA SEÇÃO HERO -->
         <section id="services">
-            <p>NOSSOS SERVIÇOS</p>
+            <p class="sub-title">NOSSOS SERVIÇOS</p>
             <h2>O que podemos fazer por você?</h2>
 
             <div class="services-cards">
@@ -91,16 +89,29 @@
                 </article>
             </div>
         </section> <!-- FIM CARDS-CONTAINER -->
-        
+
         <section class="brand" aria-label="Marcas atendidas">
-            <img src="./assets/imagens/imagem-marcas.png" alt="Logotipos das marcas de celulares atendidas (Apple, Samsung, Motorola, Xiaomi e outras marcas)." class="logo-marcas">
+            <div class="brand-inner">
+                <div class="brand-intro">
+                    <h2>Marcas atendidas</h2>
+                    <p>Trabalhamos com as principais<br>marcas do mercado e outras.</p>
+                </div>
+
+                <div class="brand-logos" aria-label="Apple, Samsung, Motorola, Xiaomi e outras marcas">
+                    <img src="./assets/imagens/logo-apple-300.svg.webp" alt="Apple">
+                    <img src="./assets/imagens/logo-samsung-500.svg.webp" alt="Samsung">
+                    <img src="./assets/imagens/logo-motorola-300.svg.webp" alt="Motorola">
+                    <img src="./assets/imagens/logo-xiaomi-300.svg.webp" alt="Xiaomi">
+                    <span class="brand-other">E outras<br>marcas</span>
+                </div>
+            </div>
         </section> <!-- FIM DA SECTION BRAND-->
 
         <section id="about">
             <img src="./assets/imagens/imagem-section-sobre.png" alt="Imagem de um técnico fazendo o reparo de um aparelho" class="about-image">
 
             <div class="about-content">
-                <p>SOBRE A TECH MOBILE</p>
+                <p class="sub-title">SOBRE A TECH MOBILE</p>
                 <h2>Especialistas em celulares e tablets</h2>
                 <p>A Tech Mobile é uma assistência técnica multimarcas, focada em oferecer soluções rápidas, seguras e de qualidade para o seu aparelho. Nosso compromisso é prestar um atendimento transparente, com diagnóstico preciso e a melhor solução para você.</p>
             </div>
@@ -114,18 +125,18 @@
                     <p>Você acompanha o diagnóstico e a solução do seu aparelho.</p>
                 </div>
                 <div class="items-cards">
-                   <i class="fa-solid fa-clipboard" aria-hidden="true"></i> 
-                   <h3>Avaliação técnica</h3> 
+                   <i class="fa-solid fa-clipboard" aria-hidden="true"></i>
+                   <h3>Avaliação técnica</h3>
                    <p>Análise detalhada para identificar o problema.</p>
                 </div>
                 <div class="items-cards">
                    <i class="fa-solid fa-mobile-button" aria-hidden="true"></i>
-                   <h3>Atendimento multimarcas</h3> 
+                   <h3>Atendimento multimarcas</h3>
                    <p>Soluções para diferentes marcas e modelos.</p>
                 </div>
                 <div class="items-cards">
-                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i> 
-                  <h3>Compromisso com a qualidade</h3>  
+                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                  <h3>Compromisso com a qualidade</h3>
                   <p>Serviços realizados com cuidado e responsabilidade.</p>
                 </div>
             </div>
@@ -136,52 +147,68 @@
                 <h2>Seu aparelho precisa de reparo?</h2>
                 <p>Entre em contato com a Tech Mobile e solicite seu orçamento.</p>
 
-                <a href="https://wa.me/55DDDNUMERO?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="btn-orcamento">
-                 <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                 Solicitar Orçamento
-                </a>
+                <button type="button" class="btn-orcamento" disabled>
+                    Solicitar Orçamento (demonstrativo)
+                </button>
             </div>
 
-            <img src="./assets/imagens/imagem-smartphone-1 (1).png" alt="Dois aparelhos celulares posicionados verticalmente ao lado da chamada para orçamento.">
+            <img src="./assets/imagens/imagem-smartphone-1 (1).png" alt="Dois aparelhos celulares posicionados verticalmente ao lado da chamada para orçamento." class="cta-image">
         </section> <!-- FIM DO SECTION CTA -->
     </main>
     <footer>
-        <img src="./assets/imagens/logo-tech-mobile.png" alt="Logo da Marca" class="logo-footer">
-        <nav aria-label="Navegação do rodapé">
-           <h3>Navegação</h3>
-           <ul>
-            <li><a href="#hero">Início</a></li>
-            <li><a href="#services">Serviços</a></li>
-            <li><a href="#about">Sobre nós</a></li>
-            <li><a href="#contact">Contato</a></li>
-           </ul>
-           
-           <h3>Serviços</h3>
-           <ul>
-            <li>Troca de tela</li>
-            <li>Troca de bateria</li>
-            <li>Reparo de conector de carga</li>
-            <li>Manutenção de software</li>
-            <li>Diagnóstico técnico</li>
-            <li>Reparo de placa</li>
-           </ul>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <img src="./assets/imagens/logo-tech-mobile.png" alt="Logo da Tech Mobile" class="logo">
+                <p>Assistência técnica especializada em celulares e tablets.</p>
+            </div>
 
-           <h3>Contato</h3>
-           <ul>
-            <li>
-                <a href="https://wa.me/55DDDNUMERO?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="btn-orcamento">
-                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                     Solicitar Orçamento
-                </a>
-            </li>
-            <li>
-                <a href="mailto:contato@techmobile.com.br">
-                    contato@techmobile.com.br
-                </a>
-            </li>
-           </ul>
-        </nav>
-        <p>&copy; 2026 Tech Mobile. Todos os direitos reservados. | Projeto fictício para portfólio.</p>
+            <nav class="footer-col" aria-label="Navegação do rodapé">
+                <h3>Navegação</h3>
+                <ul>
+                    <li><a href="#hero">Início</a></li>
+                    <li><a href="#services">Serviços</a></li>
+                    <li><a href="#about">Sobre nós</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer-col">
+                <h3>Serviços</h3>
+                <ul>
+                    <li>Troca de tela</li>
+                    <li>Troca de bateria</li>
+                    <li>Reparo de conector de carga</li>
+                    <li>Manutenção de software</li>
+                    <li>Diagnóstico técnico</li>
+                    <li>Reparo de placa</li>
+                </ul>
+            </div>
+
+            <div class="footer-col footer-contact">
+                <h3>Contato</h3>
+                <ul>
+                    <li>
+                        <button type="button" class="btn-orcamento" disabled>
+                            Solicitar Orçamento (demonstrativo)
+                        </button>
+                    </li>
+
+                    <li>
+                        <a href="mailto:contato@techmobile.com.br">
+                            <i class="fa-regular fa-envelope icon-mail" aria-hidden="true"></i>
+                            <span>contato@techmobile.com.br<br>(demonstrativo)</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-copy">
+            <p>
+                &copy; 2026 Tech Mobile. Todos os direitos reservados. | Projeto fictício para portfólio.
+            </p>
+
+        </div>
     </footer>
 </body>
 </html>
