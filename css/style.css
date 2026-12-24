@@ -22,7 +22,7 @@ body {
     min-height: 100vh;
 }
 
-/* Diminuiu o tamanho das imagens */
+/* Impede que imagens ampliem além de seus contêineres. */
 img {
     max-width: 100%;
     height: auto;
@@ -63,27 +63,31 @@ header nav ul {
     row-gap: 8px;
 }
 
-nav ul li a {
+nav a {
     color: var(--cor-branco);
     text-decoration: none;
-    transition: color 0.3s ease;
+    transition: color 0.2s ease;
 }
 
-header nav ul li a {
+header nav a {
     display: flex;
     align-items: center;
     min-height: 44px;
     padding: 8px 10px;
+    position: relative;
 }
 
-nav ul li a:hover {
-    color: #3bacd5;
+nav a:hover {
+    color: #68c8eb;
 }
 
-header nav ul li a:focus-visible {
-    outline: 2px solid #1ae7fd;
-    outline-offset: 3px;
+header nav a:focus-visible,
+footer nav a:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
     border-radius: 4px;
+    position: relative;
+    z-index: 3;
 }
 
 .btn-orcamento {
@@ -92,18 +96,23 @@ header nav ul li a:focus-visible {
     gap: 8px;
     text-decoration: none;
     list-style: none;
-    color: var(--cor-branco);
+    color: #031B38;
     font-family: var(--fonte-titulos);
     font-weight: 500;
-    font-size: 18px;
+    font-size: 14px;
     background: var(--cor-verde);
-    padding: 10px;
+    padding: 6px 12px;
     border-radius: 8px;
+    border: 0;
 }
 
 .btn-orcamento:disabled {
     cursor: not-allowed;
-    opacity: 0.7;
+}
+
+.btn-orcamento:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
 }
 
 #hero {
@@ -176,8 +185,8 @@ header nav ul li a:focus-visible {
     align-items: center;
     gap: 10px;
     background: var(--cor-verde);
-    padding: 12px 24px;
-    border-radius: 10px;
+    padding: 6px 12px;
+    border-radius: 8px;
 }
 
 .hero-image {
@@ -213,7 +222,7 @@ header nav ul li a:focus-visible {
     justify-self: center;
 }
 
-/* Linha Azul abaixo do Sub-titulo */
+/* Destaque usado para separar o título da área de conteúdo. */
 #services h2::after {
     content: "";
     display: block;
@@ -454,7 +463,7 @@ header nav ul li a:focus-visible {
     margin-bottom: 45px;
 }
 
-/* Linha azul abaixo do título */
+/* Mantém uma referência visual à hierarquia dos diferenciais. */
 #differentials h2::after {
     content: "";
     display: block;
@@ -480,7 +489,7 @@ header nav ul li a:focus-visible {
     padding: 8px 24px;
 }
 
-/* Linha divisória vertical entre itens */
+/* Separa os diferenciais sem adicionar bordas ao último item. */
 .items-cards:not(:last-child) {
     border-right: 1px solid #d1d5db;
 }
@@ -554,8 +563,8 @@ header nav ul li a:focus-visible {
     align-items: center;
     gap: 10px;
     background: var(--cor-verde);
-    padding: 12px 24px;
-    border-radius: 10px;
+    padding: 6px 12px;
+    border-radius: 8px;
 }
 
 .cta-image {
@@ -625,7 +634,7 @@ footer .logo {
 }
 
 .footer-col a:hover {
-    color: #3bacd5;
+    color: #68c8eb;
 }
 
 .footer-contact li {
@@ -656,11 +665,9 @@ footer .logo {
     color: var(--cor-cinza-claro);
 }
 
-/* =========================
-   RESPONSIVIDADE (TABLET)
-   ========================= */
+/* Responsividade: tablet */
 @media (max-width: 900px) {
-    /* Header: logo e navegação lado a lado; botão removido */
+    /* Em telas menores, o botão demonstrativo é ocultado para preservar o menu. */
     header {
         height: auto;
         padding: 16px 5%;
@@ -688,17 +695,17 @@ footer .logo {
         flex-wrap: nowrap;
     }
 
-    header nav ul li a {
+    header nav a {
         padding: 8px 4px;
         white-space: nowrap;
     }
 
-    /* Serviços: 3 -> 2 colunas */
+    /* Serviços: três para duas colunas. */
     .services-cards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    /* Sobre nós: empilha imagem e texto */
+    /* Sobre nós: empilha imagem e texto. */
     #about {
         flex-direction: column;
         gap: 28px;
@@ -709,7 +716,7 @@ footer .logo {
         width: 100%;
     }
 
-    /* Diferenciais: 4 -> 2 colunas */
+    /* Diferenciais: quatro para duas colunas. */
     .differentials-cards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         row-gap: 28px;
@@ -719,7 +726,7 @@ footer .logo {
         border-right: none;
     }
 
-    /* CTA / Contato: ajusta padding e reduz imagem decorativa */
+    /* CTA: reduz o espaço e o peso visual da imagem decorativa. */
     #contact {
         padding: 36px 32px;
     }
@@ -730,7 +737,7 @@ footer .logo {
         opacity: 0.25;
     }
 
-    /* Rodapé: 4 -> 2 colunas */
+    /* Rodapé: quatro para duas colunas. */
     .footer-container {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 32px;
@@ -788,14 +795,14 @@ footer .logo {
         font-size: 14px;
     }
 
-    header nav ul li a {
+    header nav a {
         padding: 8px 5px;
         white-space: nowrap;
     }
 
     .btn-header .btn-orcamento {
         font-size: 14px;
-        padding: 8px;
+        padding: 6px 10px;
         white-space: nowrap;
     }
 
@@ -818,9 +825,7 @@ footer .logo {
     }
 }
 
-/* =========================
-   RESPONSIVIDADE (MOBILE)
-   ========================= */
+/* Responsividade: celular */
 @media (max-width: 600px) {
     header {
         justify-content: space-between;
@@ -838,12 +843,12 @@ footer .logo {
         font-size: clamp(10px, 2.8vw, 12px);
     }
 
-    header nav ul li a {
+    header nav a {
         min-height: 44px;
         padding: 6px 3px;
     }
 
-    /* Hero: empilha conteúdo e imagem */
+    /* Hero: empilha conteúdo e imagem. */
     #hero {
         flex-direction: column;
         padding: 40px 5%;
@@ -868,7 +873,7 @@ footer .logo {
         object-fit: cover;
     }
 
-    /* Serviços e Diferenciais: 1 coluna */
+    /* Serviços e diferenciais: uma coluna. */
     .services-cards {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -898,7 +903,7 @@ footer .logo {
         padding: 28px 20px;
     }
 
-    /* Rodapé: 1 coluna */
+    /* Rodapé: uma coluna. */
     .footer-container {
         grid-template-columns: minmax(0, 1fr);
         gap: 28px;
